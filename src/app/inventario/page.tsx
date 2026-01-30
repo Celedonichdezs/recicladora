@@ -27,15 +27,16 @@ export default function InventarioPage() {
         return;
       }
 
-      const rows = detalles || [];
+      const rows = (detalles ?? []) as Array<Record<string, any>>;
       const porMaterial: Record<string, number> = {};
       for (const row of rows) {
-        const matRow = row[materialesTable];
-        const nombreMaterial = (matRow && typeof matRow === 'object' && colNombre in matRow)
-          ? String((matRow as any)[colNombre] ?? '').trim()
-          : '';
+        const matRow = row[materialesTable] as Record<string, any> | null | undefined;
+        const nombreMaterial =
+          matRow && typeof matRow === 'object' && colNombre in matRow
+            ? String((matRow as Record<string, any>)[colNombre] ?? '').trim()
+            : '';
         if (!nombreMaterial) continue;
-        const p = Number(row[colPeso] ?? (row as any).peso) || 0;
+        const p = Number(row[colPeso] ?? row['peso']) || 0;
         porMaterial[nombreMaterial] = (porMaterial[nombreMaterial] ?? 0) + p;
       }
 
